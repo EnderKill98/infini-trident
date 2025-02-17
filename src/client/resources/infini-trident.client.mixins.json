@@ -1,9 +1,9 @@
 {
 	"required": true,
-	"package": "com.example.mixin.client",
+	"package": "me.enderkill98.infinitrident.mixin.client",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-		"ExampleClientMixin"
+		"InfiniTridentMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -1,31 +1,31 @@
 {
 	"schemaVersion": 1,
-	"id": "modid",
+	"id": "infini-trident",
 	"version": "${version}",
 	"name": "Example mod",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Shoot infinite tridents for funzies! Duping is a side-product and not condoned!",
 	"authors": [
-		"Me!"
+		"EnderKill98"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/modid/icon.png",
+	"icon": "assets/infini-trident/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.example.ExampleMod"
+			"me.enderkill98.infinitrident.InfiniTridentMainMod"
 		],
 		"client": [
-			"com.example.ExampleModClient"
+			"me.enderkill98.infinitrident.InfiniTridentClientMod"
 		]
 	},
 	"mixins": [
-		"modid.mixins.json",
+		"infini-trident.mixins.json",
 		{
-			"config": "modid.client.mixins.json",
+			"config": "infini-trident.client.mixins.json",
 			"environment": "client"
 		}
 	],
@@ -34,8 +34,5 @@
 		"minecraft": "~1.21.1",
 		"java": ">=21",
 		"fabric-api": "*"
-	},
-	"suggests": {
-		"another-mod": "*"
 	}
 }
