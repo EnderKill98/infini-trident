@@ -30,7 +30,7 @@ public class InfiniTridentMixin {
 	public void stopUsingItemHead(PlayerEntity player, CallbackInfo info) {
 		if(client.player == null) return;
 		if(client.player.getActiveItem().getItem() != Items.TRIDENT) return; // Not letting go of a trident
-		if(client.player.currentScreenHandler.syncId == 0) return; // Some other inventory is open
+		if(client.player.currentScreenHandler.syncId != 0) return; // Some other inventory is open
 
 		Hand interactingHand = client.player.getOffHandStack().equals(client.player.getActiveItem()) ? Hand.OFF_HAND : Hand.MAIN_HAND;
 		int tridentSlotButton = interactingHand == Hand.MAIN_HAND ? client.player.getInventory().selectedSlot : 45 /*Offhand*/;
@@ -40,30 +40,10 @@ public class InfiniTridentMixin {
 		swapBackToButton = tridentSlotButton;
 	}
 
-	@Unique private int toWindowSlot(int slot) {
-		return slot < 9 ? 36 + slot : slot;
-	}
-
 	@Inject(method = "stopUsingItem", at = @At("RETURN"))
 	public void stopUsingItemReturn(PlayerEntity player, CallbackInfo info) {
 		if(swapBackToButton == null) return;
-
-		// Cheddar!
-		client.player.networkHandler.getConnection().send(new CloseHandledScreenC2SPacket(0));
-
-		// Find slot that item was likely moved to
-		int nextFreeSlot = -1;
-		for (int i = 0; i < client.player.getInventory().main.size(); i++) {
-			if (client.player.getInventory().getStack(i).isEmpty()) {
-				nextFreeSlot = i;
-				break;
-			}
-		}
-
-		if (nextFreeSlot != -1) {
-			client.player.networkHandler.sendPacket(new ClickSlotC2SPacket(0, 0, toWindowSlot(nextFreeSlot), 0, SlotActionType.PICKUP, ItemStack.EMPTY, Int2ObjectMaps.emptyMap()));
-			client.player.networkHandler.sendPacket(new ClickSlotC2SPacket(0, 0, toWindowSlot(swapBackToButton == null ? nextFreeSlot : swapBackToButton), 0, SlotActionType.PICKUP, ItemStack.EMPTY, Int2ObjectMaps.emptyMap()));
-		}
+		client.interactionManager.clickSlot(0, 3, swapBackToButton, SlotActionType.SWAP, client.player);
 		swapBackToButton = null;
 	}
 }
