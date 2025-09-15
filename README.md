@@ -1,9 +1,7 @@
-# Fabric Example Mod
+# Infini Trident
 
-## Setup
+Essentially the infinity enchantment for all your tridents. ;) But you can also pick them back up. Minor balance issues...
 
-For setup instructions please see the [fabric wiki page](https://fabricmc.net/wiki/tutorial:setup) that relates to the IDE that you are using.
+Works on pretty much any server until somewhere since Paper 1.21.4.
 
-## License
-
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+Bypasses simpcrafts "fix". @Plutoren, just update paper please. I crave happy ghasts!
