@@ -1,12 +1,9 @@
 package me.enderkill98.infinitrident.mixin.client;
 
-import it.unimi.dsi.fastutil.ints.Int2ObjectMaps;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.network.packet.c2s.play.ClickSlotC2SPacket;
 import net.minecraft.network.packet.c2s.play.CloseHandledScreenC2SPacket;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.Hand;
@@ -57,7 +54,7 @@ public class InfiniTridentMixin {
 
 		// Find slot that item was likely moved to
 		int nextFreeSlot = -1;
-		for (int i = 0; i < client.player.getInventory().main.size(); i++) {
+		for (int i = 0; i < 9*4; i++) {
 			if (client.player.getInventory().getStack(i).isEmpty()) {
 				nextFreeSlot = i;
 				break;
@@ -65,8 +62,10 @@ public class InfiniTridentMixin {
 		}
 
 		if (nextFreeSlot != -1) {
-			client.player.networkHandler.sendPacket(new ClickSlotC2SPacket(0, 0, toWindowSlot(nextFreeSlot), 0, SlotActionType.PICKUP, ItemStack.EMPTY, Int2ObjectMaps.emptyMap()));
-			client.player.networkHandler.sendPacket(new ClickSlotC2SPacket(0, 0, toWindowSlot(swapBackToButton == null ? nextFreeSlot : swapBackToButton), 0, SlotActionType.PICKUP, ItemStack.EMPTY, Int2ObjectMaps.emptyMap()));
+			//client.player.networkHandler.sendPacket(new ClickSlotC2SPacket(0, 0, toWindowSlot(nextFreeSlot), 0, SlotActionType.PICKUP, ItemStack.EMPTY, Int2ObjectMaps.emptyMap()));
+			//client.player.networkHandler.sendPacket(new ClickSlotC2SPacket(0, 0, toWindowSlot(swapBackToButton == null ? nextFreeSlot : swapBackToButton), 0, SlotActionType.PICKUP, ItemStack.EMPTY, Int2ObjectMaps.emptyMap()));
+			client.interactionManager.clickSlot(0, toWindowSlot(nextFreeSlot), 0, SlotActionType.PICKUP, client.player); // Doesn't matter if packet or this
+			client.interactionManager.clickSlot(0, toWindowSlot(swapBackToButton == null ? nextFreeSlot : swapBackToButton), 0, SlotActionType.PICKUP, client.player); // Doesn't matter if packet or this
 			LOGGER.info("Moved duped trident back to original slot");
 		}
 		swapBackToButton = null;
