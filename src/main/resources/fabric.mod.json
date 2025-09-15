@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "infini-trident",
 	"version": "${version}",
-	"name": "Example mod",
+	"name": "InfiniTrident",
 	"description": "Shoot infinite tridents for funzies! Duping is a side-product and not condoned!",
 	"authors": [
 		"EnderKill98"
